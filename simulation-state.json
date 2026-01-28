@@ -1,0 +1,51 @@
+{
+  "isRunning": true,
+  "demoMode": true,
+  "settings": {
+    "basePressure": 2.5,
+    "baseFlowRate": 100,
+    "updateInterval": 5
+  },
+  "activeFaults": [
+    {
+      "type": "LOW_PRESSURE",
+      "zoneId": "84f56d0a-fc91-43ad-abdd-b41f35f9b935",
+      "severity": "MEDIUM"
+    },
+    {
+      "type": "LEAK",
+      "zoneId": "84f56d0a-fc91-43ad-abdd-b41f35f9b935",
+      "severity": "HIGH"
+    },
+    {
+      "type": "LOW_PRESSURE",
+      "zoneId": "84f56d0a-fc91-43ad-abdd-b41f35f9b935",
+      "severity": "MEDIUM"
+    },
+    {
+      "type": "LEAK",
+      "zoneId": "84f56d0a-fc91-43ad-abdd-b41f35f9b935",
+      "severity": "HIGH"
+    },
+    {
+      "type": "LEAK",
+      "zoneId": "84f56d0a-fc91-43ad-abdd-b41f35f9b935",
+      "severity": "HIGH"
+    },
+    {
+      "type": "LEAK",
+      "zoneId": "84f56d0a-fc91-43ad-abdd-b41f35f9b935",
+      "severity": "HIGH"
+    },
+    {
+      "type": "LOW_PRESSURE",
+      "zoneId": "84f56d0a-fc91-43ad-abdd-b41f35f9b935",
+      "severity": "MEDIUM"
+    },
+    {
+      "type": "LEAK",
+      "zoneId": "84f56d0a-fc91-43ad-abdd-b41f35f9b935",
+      "severity": "HIGH"
+    }
+  ]
+}

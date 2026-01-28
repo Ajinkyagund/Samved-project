@@ -1,0 +1,67 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:dev.db"
+}
+
+model User {
+  id        String   @id @default(uuid())
+  name      String
+  email     String   @unique
+  password  String   // Hashed password
+  role      String   @default("PUBLIC") // "ADMIN" or "PUBLIC"
+  createdAt DateTime @default(now())
+}
+
+model Zone {
+  id               String   @id @default(uuid())
+  name             String
+  coordinates      String   // JSON string of [lat, lng] array
+  expectedPressure Float    // Expected base pressure in Bar
+  pipelines        Pipeline[]
+  alerts           Alert[]
+  equityScore      Float?   // Calculated daily
+  reliability      Float?   // Calculated daily
+}
+
+model Pipeline {
+  id          String   @id @default(uuid())
+  zoneId      String
+  zone        Zone     @relation(fields: [zoneId], references: [id])
+  coordinates String   // JSON string of polyline coordinates
+  length      Float
+  sensors     Sensor[]
+}
+
+model Sensor {
+  id         String   @id @default(uuid())
+  pipelineId String
+  pipeline   Pipeline @relation(fields: [pipelineId], references: [id])
+  type       String   // "PRESSURE", "FLOW"
+  status     String   // "ACTIVE", "INACTIVE", "MAINTENANCE"
+  readings   SensorReading[]
+}
+
+model SensorReading {
+  id        String   @id @default(uuid())
+  sensorId  String
+  sensor    Sensor   @relation(fields: [sensorId], references: [id])
+  value     Float
+  timestamp DateTime @default(now())
+  
+  @@index([sensorId, timestamp])
+}
+
+model Alert {
+  id        String   @id @default(uuid())
+  zoneId    String
+  zone      Zone     @relation(fields: [zoneId], references: [id])
+  type      String   // "LEAK", "LOW_PRESSURE", "UNAUTHORIZED_USAGE"
+  severity  String   // "LOW", "MEDIUM", "HIGH"
+  message   String
+  status    String   // "OPEN", "RESOLVED"
+  createdAt DateTime @default(now())
+}
